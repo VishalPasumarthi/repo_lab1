@@ -3,31 +3,46 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>My First GitHub Page</title>
+  <title>My GitHub Portfolio - v3.0</title>
   <style>
+    * {
+      box-sizing: border-box;
+    }
     body {
       font-family: Arial, sans-serif;
       background-color: #f4f4f9;
       color: #333;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      min-height: 100vh;
       margin: 0;
+      padding: 0;
       transition: background-color 0.3s, color 0.3s;
     }
     body.dark-mode {
       background-color: #18181b;
       color: #f4f4f9;
     }
+    nav {
+      background-color: #24292f;
+      color: white;
+      padding: 15px 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    nav .logo {
+      font-weight: bold;
+      font-size: 18px;
+    }
+    .container {
+      max-width: 700px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
     .card {
       background: white;
       padding: 30px;
       border-radius: 12px;
       box-shadow: 0 4px 12px rgba(0,0,0,0.1);
-      text-align: center;
-      max-width: 450px;
-      width: 90%;
+      margin-bottom: 20px;
       transition: background-color 0.3s;
     }
     body.dark-mode .card {
@@ -35,30 +50,37 @@
       box-shadow: 0 4px 12px rgba(0,0,0,0.4);
     }
     .badge {
-      background-color: #ddf4ff;
-      color: #0969da;
+      background-color: #dafbe1;
+      color: #1a7f37;
       padding: 4px 10px;
       border-radius: 20px;
       font-size: 12px;
       font-weight: bold;
     }
-    ul {
-      text-align: left;
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 15px;
+      margin-top: 15px;
+    }
+    .project-box {
       background: #f8fafc;
-      padding: 15px 15px 15px 35px;
+      padding: 15px;
       border-radius: 8px;
-      margin: 20px 0;
+      border: 1px solid #e1e4e8;
     }
-    body.dark-mode ul {
+    body.dark-mode .project-box {
       background: #3f3f46;
+      border-color: #52525b;
     }
-    li {
-      margin-bottom: 8px;
+    .project-box h3 {
+      margin-top: 0;
+      font-size: 16px;
     }
     .btn-group {
       display: flex;
       gap: 10px;
-      justify-content: center;
+      flex-wrap: wrap;
       margin-top: 15px;
     }
     button {
@@ -66,7 +88,7 @@
       color: white;
       border: none;
       padding: 10px 18px;
-      font-size: 15px;
+      font-size: 14px;
       border-radius: 6px;
       cursor: pointer;
     }
@@ -80,40 +102,70 @@
       background-color: #424a53;
     }
     footer {
-      margin-top: 25px;
-      font-size: 12px;
+      text-align: center;
+      padding: 20px;
+      font-size: 13px;
       color: #6e7781;
     }
   </style>
 </head>
 <body>
 
-  <div class="card">
-    <span class="badge">v2.0 Updated</span>
-    <h1>Hello, GitHub!</h1>
-    <p>Welcome to my updated webpage. I am learning how to build websites and manage code using Git commits.</p>
+  <nav>
+    <div class="logo">MySite.dev</div>
+    <button class="secondary" onclick="toggleTheme()">Toggle Theme</button>
+  </nav>
 
-    <ul>
-      <li><strong>Step 1:</strong> Write HTML & CSS code</li>
-      <li><strong>Step 2:</strong> Commit changes to GitHub</li>
-      <li><strong>Step 3:</strong> Host live with GitHub Pages</li>
-    </ul>
-
-    <div class="btn-group">
-      <button onclick="sayHello()">Click Me</button>
-      <button class="secondary" onclick="toggleTheme()">Dark Mode</button>
+  <div class="container">
+    <!-- Hero Card -->
+    <div class="card">
+      <span class="badge">v3.0 Live</span>
+      <h1>Welcome to My Webpage</h1>
+      <p>This is the third version of my GitHub-hosted project. Every commit updates this page automatically.</p>
+      
+      <div class="btn-group">
+        <button onclick="incrementCounter()">Clicks: <span id="count">0</span></button>
+        <button class="secondary" onclick="showTime()">Show Current Time</button>
+      </div>
+      <p id="status" style="margin-top: 12px; font-weight: bold;"></p>
     </div>
 
-    <p id="message"></p>
-
-    <footer>
-      Built and hosted on GitHub • 2026
-    </footer>
+    <!-- Projects Section -->
+    <div class="card">
+      <h2>My Learning Milestones</h2>
+      <div class="grid">
+        <div class="project-box">
+          <h3>1. Git Basics</h3>
+          <p>Created a repository and learned how to stage and commit files.</p>
+        </div>
+        <div class="project-box">
+          <h3>2. HTML & CSS</h3>
+          <p>Built responsive cards, grids, and dark mode styling.</p>
+        </div>
+        <div class="project-box">
+          <h3>3. JavaScript</h3>
+          <p>Added interactive buttons, counters, and dynamic text updates.</p>
+        </div>
+      </div>
+    </div>
   </div>
 
+  <footer>
+    Hosted on GitHub Pages • Version 3.0 • 2026
+  </footer>
+
   <script>
-    function sayHello() {
-      document.getElementById("message").innerText = "Awesome! Your updated code is live.";
+    let clicks = 0;
+
+    function incrementCounter() {
+      clicks++;
+      document.getElementById("count").innerText = clicks;
+      document.getElementById("status").innerText = "Button clicked " + clicks + " time(s)!";
+    }
+
+    function showTime() {
+      const now = new Date().toLocaleTimeString();
+      document.getElementById("status").innerText = "Current local time: " + now;
     }
 
     function toggleTheme() {
